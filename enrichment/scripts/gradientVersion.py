@@ -53,6 +53,7 @@ class gradientVersion:
         # marker_genes=["C12orf43", "SPPL3", "ACE", "TRPC4"],
         # marker_genes=[],
         random_state=0,
+        verbose=False,
         **kwargs,
     ):
         """
@@ -85,7 +86,7 @@ class gradientVersion:
         self,
         expression,
         scale=False,
-        message=True,
+        verbose=False,
         data_dir="../data/abagen-data/expression/",
     ):
         """
@@ -114,12 +115,14 @@ class gradientVersion:
         scores = pd.DataFrame(self.gradients.gradients_, index=X.index)
         for i, marker in enumerate(self.marker_genes):
             if marker in self.expression.columns:
-                print(f"Aligning gradient {i+1} to marker gene {marker}...")
+                if verbose:
+                    print(f"Aligning gradient {i+1} to marker gene {marker}...")
                 r_ = X.loc[:, marker].corr(scores.loc[:, i])
                 if r_ < 0:
                     scores.loc[:, i] *= -1
             else:
-                print(f"Marker gene {marker} not found in expression data")
+                if verbose:
+                    print(f"Marker gene {marker} not found in expression data")
 
         self.scores = scores
         self.affinity = compute_affinity_new(
@@ -128,7 +131,7 @@ class gradientVersion:
         self.eigenvalues = self.gradients.lambdas_
         self.weights = self.fit_weights(n_components=self.n_components)
 
-        if message:
+        if verbose:
             data_name = expression if isinstance(expression, str) else "(data given)"
             print(
                 f"New gradients version: method={self.approach}, kernel={self.kernel}, sparsity={self.sparsity}, data={data_name}"

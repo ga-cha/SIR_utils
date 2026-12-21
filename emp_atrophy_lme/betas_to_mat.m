@@ -1,8 +1,8 @@
 % Load the CSV file
-data = readtable('./results/betas.csv');
+emp_atr = readtable('./results/betas_tiv_unscaled.csv');
 
 % Extract the numeric data (excluding the first column)
-emp_atr = data(:, 2:end);
+% emp_atr = emp_atr(:, 2:end);
 
 % Save the numeric data to a .mat file
 save('./results/emp_atr.mat', 'emp_atr');

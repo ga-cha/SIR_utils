@@ -82,7 +82,7 @@ def pool_genes(
                 {
                     "pass_all": group["pass_all"].any().astype(int),
                     "num_pass": group["pass_all"].sum(),
-                    "correlation": get_corr(group, method="mean"),
+                    "correlation": get_corr(group, method="max"),
                     "seed": get_seed(group),
                 }
             ),

@@ -1,0 +1,33 @@
+#!/bin/bash
+#SBATCH --job-name=brainsmash
+#SBATCH --array=1-999
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=13
+#SBATCH --time=12:00:00
+#SBATCH --output=logs/brainsmash_%A.log
+#SBATCH --mail-type=FAIL,ARRAY_TASKS
+#SBATCH --mail-user=gabriella.chan@monash.edu
+
+py_sir=/fs03/kg98/gchan/conda_envs/sir/bin/python
+
+$py_sir voxelwise_brainsmash.py $SLURM_ARRAY_TASK_ID
+
+
+# #!/bin/bash
+
+# out=sbatch_out.log
+# py_sir=/fs03/kg98/gchan/conda_envs/sir/bin/python
+
+# for i in {1..999}
+# do
+#     sbatch --job-name="$i brainsmash" --output="$out" <<EOL
+# #!/bin/bash
+# #SBATCH --nodes=1
+# #SBATCH --ntasks-per-node=13
+# #SBATCH --time=12:00:00
+# #SBATCH --mail-type=ALL
+# #SBATCH --mail-user=gabriella.chan@monash.edu
+
+# $py_sir voxelwise_brainsmash.py $i
+# EOL
+# done

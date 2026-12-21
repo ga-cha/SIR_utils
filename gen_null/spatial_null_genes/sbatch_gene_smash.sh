@@ -19,8 +19,6 @@ out=sbatch_out.log
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=1
 #SBATCH --time=00:30:00
-#SBATCH --mail-type=ALL
-#SBATCH --mail-user=gabriella.chan@monash.edu
 
 # define python executable and input file inside the compute script so they are available at runtime
 BASE_DIR="${SLURM_SUBMIT_DIR}"
